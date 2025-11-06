@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Чат с {{ user2.username }}{% endblock %}
+
+{% block content %}
+<h1>Чат с {{ user2.username }}</h1>
+
+<div>
+    {% for message in messages %}
+        <div style="margin:10px 0; {% if message.user.id == user.id %}text-align:right;{% endif %}">
+            <b>{{ message.user.username }}</b>: {{ message.text }}
+            <br><small>{{ message.date.strftime('%H:%M %d.%m.%Y') }}</small>
+        </div>
+    {% else %}
+        <p>Сообщений пока нет</p>
+    {% endfor %}
+</div>
+
+<form method="POST" style="margin-top:20px;">
+    <textarea name="text" rows="3" cols="50" placeholder="Введите сообщение..."></textarea><br>
+    <button type="submit">Отправить</button>
+</form>
+
+<a href="{{ url_for('profile') }}">← Назад в профиль</a>
+{% endblock %}

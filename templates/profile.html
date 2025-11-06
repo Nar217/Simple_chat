@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+    <h1>Профиль пользователя</h1>
+    <form method="GET" action="/profile">
+        <p>Логин:{{ user.username }}</p>
+        <p>Email:{{ user.email }}</p>
+        <p>Имя:{{ user.name }}</p>
+        <p>Фамилия:{{ user.surname }}</p>
+        <a href="/chat/{{user.id}}" > Открыть чат </a>
+    </form>
+{% endblock %}
